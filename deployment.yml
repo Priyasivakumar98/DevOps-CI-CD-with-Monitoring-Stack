@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-monitoring-stack
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devops-stack
+  template:
+    metadata:
+      labels:
+        app: devops-stack
+    spec:
+      containers:
+      - name: devops-stack-container
+        image: priyankasivakumar98/k8s-monitoring:stable
+        ports:
+        - containerPort: 5001
+
